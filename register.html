@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Quiz Master</title>
+  <link rel="stylesheet" href="body1.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>🏆 Quiz Master</h1>
+    <nav>
+     </nav>
+  </header>
+
+  <!-- Registration Section -->
+  <main class="register-container">
+    <h2>📝 Register for the Quiz</h2>
+    <p>Enter your details to begin your journey!</p>
+
+    <form id="registerForm" class="register-form">
+      <input type="text" id="name" placeholder="Enter your name" required />
+      <input type="email" id="email" placeholder="Enter your email" required />
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="Programming">Programming</option>
+        <option value="General Knowledge">General Knowledge</option>
+        <option value="History">History</option>
+      </select>
+      <button type="submit" class="btn">Register & Start Quiz</button>
+    </form>
+
+    <div class="register-image">
+      <img src="Quiz.png" alt="Quiz Registration" />
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Quiz Master | All Rights Reserved</p>
+  </footer>
+
+  <!-- JS Logic -->
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const category = document.getElementById("category").value;
+
+      if (!name || !email || !category) {
+        alert("⚠️ Please fill in all fields before proceeding.");
+        return;
+      }
+
+      // Save current user info
+      const user = { name, email, category, score: 0 };
+      localStorage.setItem("quizUser", JSON.stringify(user));
+
+      // ✅ Add or update leaderboard entry
+      let leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+      // Check if user already exists in leaderboard
+      const existingUser = leaderboard.find(
+        (player) => player.name.toLowerCase() === name.toLowerCase() && player.category === category
+      );
+
+      if (!existingUser) {
+        leaderboard.push({ name, category, score: 0 });
+      }
+
+      // Save updated leaderboard
+      localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
+
+      // Store current player info separately for session tracking
+      localStorage.setItem("currentPlayer", name);
+      localStorage.setItem("currentCategory", category);
+      localStorage.setItem("currentScore", 0);
+
+      alert(`🎉 Welcome ${name}! You are registered for the ${category} quiz.`);
+
+      // Redirect to main page or quiz
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
